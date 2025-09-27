@@ -1,0 +1,18 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { User } from '../models/user.model';
+
+@Injectable({ providedIn: 'root' })
+export class UserService {
+  private usersUrl = 'assets/data/users.json';
+
+  constructor(private http: HttpClient) {}
+
+  getUsers(): Observable<User[]> {
+    return this.http.get<any>(this.usersUrl).pipe(
+      map(res => res.response.list as User[])
+    );
+  }
+}

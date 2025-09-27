@@ -1,0 +1,51 @@
+<div class="sidebar d-flex flex-column" [ngClass]="{ 'collapsed': isCollapsed }">
+
+  <!-- Header -->
+  <div class="sidebar-header d-flex align-items-center justify-content-between">
+    <h6 class="mb-0">User List</h6>
+    <div class="d-flex align-items-center">
+      <select class="form-select status-select me-2" [(ngModel)]="statusFilter">
+        <option value="">Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+        <option value="Deleted">Deleted</option>
+        <option value="Members ">Members</option>
+      </select>
+      <button class="btn btn-sm btn-outline-secondary sidebar-toggle" (click)="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-section">
+    <div class="position-relative">
+      <input type="text" class="form-control search-input" [(ngModel)]="searchText" placeholder="Search">
+      <button class="btn search-btn">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- User List -->
+  <div class="user-list-container flex-grow-1 overflow-auto">
+    <div *ngFor="let user of filteredUsers()" class="user-item d-flex align-items-center"
+         (click)="selectUser(user)" [ngClass]="{ 'collapsed-item': isCollapsed }">
+
+      <div class="user-avatar" [ngClass]="{ 'me-3': !isCollapsed }">
+        <img [src]="user.photo?.mainUrl || 'assets/images/user-image.png'" alt="avatar">
+      </div>
+
+      <div class="user-info flex-grow-1" *ngIf="!isCollapsed">
+        <div class="user-name">{{ user.firstName }} {{ user.lastName }}</div>
+        <div class="user-email">{{ user.email }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsed Toggle Button -->
+  <div class="collapsed-toggle" *ngIf="isCollapsed">
+    <button class="user-list-btn" (click)="toggleSidebar()">USER LIST</button>
+  </div>
+
+</div>
